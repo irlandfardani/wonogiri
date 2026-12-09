@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebGIS RDTR Wonogiri – WP Perkotaan Jatisrono & Baturetno</title>
+<meta name="description" content="WebGIS Rencana Detail Tata Ruang (RDTR) WP Perkotaan Jatisrono dan Baturetno, Kabupaten Wonogiri: peta 2D/3D, peraturan zonasi ITBX, simulasi intensitas dan analisis skenario.">
+<meta name="theme-color" content="#0f5a86">
+<link rel="icon" href="assets/img/logo-gdrc-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="logos-row">
+        <div class="lg"><img src="assets/img/logo-gdrc.png" alt="GDRC Geospatial & Disaster Research Center"></div>
+        <div class="lg"><img src="assets/img/logo-unisba.png" alt="Universitas Islam Bandung"></div>
+        <div class="lg"><img src="assets/img/logo-wonogiri.png" alt="Kabupaten Wonogiri"></div>
+      </div>
+      <h1>Rencana Detail Tata Ruang<br>Kabupaten Wonogiri</h1>
+      <p>Platform WebGIS terpadu untuk menelusuri rencana struktur ruang, rencana pola ruang, peraturan zonasi (ITBX, intensitas, tata bangunan), simulasi KDB–KLB–KDH, visualisasi bangunan 3D, serta analisis skenario perencanaan WP Perkotaan Jatisrono dan WP Perkotaan Baturetno.</p>
+      <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:16px;max-width:640px">
+        <a class="btn" style="flex:0 0 auto" href="peta2d.html" data-wp-link>Buka Peta 2D</a>
+        <a class="btn" style="flex:0 0 auto" href="peta3d.html" data-wp-link>Buka Peta 3D</a>
+        <a class="btn" style="flex:0 0 auto" href="analisis.html" data-wp-link>Analisis & Skenario</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container wp-cards">
+    <div class="grid g2" id="wp-cards"></div>
+  </div>
+
+  <div class="container">
+    <div class="section-title"><span class="bar"></span><h2>Fitur Utama</h2></div>
+    <div class="grid g3">
+      <div class="feature"><div class="fi">2D</div><div><h4>Peta Rencana 2D</h4><p>Pola ruang (simbologi Permen ATR/BPN 14/2021), struktur ruang, batas SWP/blok, bangunan, dan overlay RTRW Kabupaten.</p></div></div>
+      <div class="feature"><div class="fi">3D</div><div><h4>Persil Bangunan 3D</h4><p>Bangunan di-extrude sesuai tinggi dan diwarnai sub-zona. Mode skenario terbangun maksimum menurut tinggi maksimum RDTR.</p></div></div>
+      <div class="feature"><div class="fi">PZ</div><div><h4>Informasi Peraturan Zonasi</h4><p>Klik poligon atau bangunan: zonasi, intensitas, tata bangunan, kegiatan ITBX, sarpras minimal, dan ketentuan khusus.</p></div></div>
+      <div class="feature"><div class="fi">%</div><div><h4>Simulasi KDB · KLB · KDH</h4><p>Uji usulan tapak, jumlah lantai, tinggi, dan area hijau terhadap ketentuan; lengkap dengan cek status kegiatan KBLI.</p></div></div>
+      <div class="feature"><div class="fi">I·T<br>B·X</div><div><h4>Matriks ITBX</h4><p>Telusuri 1.559–1.567 kegiatan KBLI 2025 per sub-zona, beserta keterangan pembatasan (T) dan persyaratan (B).</p></div></div>
+      <div class="feature"><div class="fi">∑</div><div><h4>Analisis & Skenario</h4><p>Komposisi pola ruang, RTH (IHBI), kesesuaian bangunan, overlay RDTR–RTRW, dan skenario daya tampung serta kebutuhan prasarana.</p></div></div>
+    </div>
+
+    <div class="section-title"><span class="bar"></span><h2>Struktur WebGIS</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="card-h"><span class="badge">1</span><b>Data</b></div><div class="card-b small">
+        <ul class="clean">
+          <li>Rencana pola ruang WP (GeoJSON, atribut Permen 14/2021)</li>
+          <li>Rencana struktur ruang: pusat pelayanan & 9 sistem jaringan</li>
+          <li>Bangunan + tinggi 2.5D (Open Buildings), dipecah per blok</li>
+          <li>RTRW Kabupaten Wonogiri (Perda 2/2020)</li>
+          <li>Matriks ITBX, intensitas, tata bangunan, sarpras, ketentuan khusus</li>
+        </ul></div></div>
+      <div class="card"><div class="card-h"><span class="badge g">2</span><b>Proses</b></div><div class="card-b small">
+        <ul class="clean">
+          <li>Penyatuan bangunan terpotong zona & penetapan sub-zona</li>
+          <li>Kelas jalan terdekat untuk ketentuan berbasis jalan</li>
+          <li>KDB/KLB eksisting per poligon zona</li>
+          <li>Simplifikasi geometri untuk web & ponsel</li>
+          <li>Overlay RDTR × RTRW, IHBI, skenario daya tampung</li>
+        </ul></div></div>
+      <div class="card"><div class="card-h"><span class="badge">3</span><b>Tampilan</b></div><div class="card-b small">
+        <ul class="clean">
+          <li>Beranda · Peta 2D (MapLibre) · Peta 3D (Cesium)</li>
+          <li>Peraturan Zonasi (ITBX, intensitas, tata bangunan)</li>
+          <li>Analisis & Skenario Perencanaan</li>
+          <li>Tab WP Jatisrono | Baturetno dalam satu platform</li>
+          <li>Responsif: PC, tablet, dan ponsel</li>
+        </ul></div></div>
+    </div>
+    <p class="notice" style="margin-top:18px">Seluruh informasi bersumber dari materi rancangan RDTR (bahan FGD 2, 10 Desember 2026) dan bersifat indikatif. Ketentuan yang mengikat adalah Peraturan Bupati tentang RDTR yang telah ditetapkan.</p>
+  </div>
+</main>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

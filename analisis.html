@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analisis & Skenario – WebGIS RDTR Wonogiri</title>
+<meta name="theme-color" content="#0f5a86">
+<link rel="icon" href="assets/img/logo-gdrc-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="container" style="padding-top:18px">
+    <div class="section-title" style="margin-top:6px"><span class="bar"></span><div><h2 id="ttl">Analisis RDTR</h2><div class="small muted">Analisis spasial rencana dan skenario perencanaan berbasis data RDTR · hasil bersifat indikatif untuk bahan diskusi</div></div></div>
+    <div class="grid g4 keep2" id="kpi"></div>
+
+    <div class="section-title"><span class="bar"></span><h2>1. Komposisi Rencana Pola Ruang</h2></div>
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><b>Luas per sub-zona (ha)</b></div><div class="card-b"><div class="chart-box" id="cb-sz"><canvas id="c-sz"></canvas></div></div></div>
+      <div class="card"><div class="card-h"><b>Proporsi zona</b></div><div class="card-b"><div class="chart-box"><canvas id="c-zona"></canvas></div></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><b>Ruang Terbuka Hijau – Indeks Hijau Biru Indonesia (IHBI)</b><span class="badge g" style="margin-left:auto" id="ihbi-badge"></span></div>
+      <div class="card-b"><p class="small muted" style="margin-top:0">IHBI = Σ (luas × bobot × FHBI) ÷ luas wilayah. Koefisien mengikuti tabel bahan FGD 2 (Permen ATR/BPN 14/2022). Target RTH kawasan perkotaan 30% (20% publik + 10% privat).</p>
+        <div class="grid g2"><div style="overflow:auto"><table class="t" id="t-ihbi"></table></div><div><div class="chart-box sm"><canvas id="c-ihbi"></canvas></div><div id="ihbi-note" class="small"></div></div></div></div></div>
+
+    <div class="section-title"><span class="bar"></span><h2>2. Kesesuaian Bangunan Eksisting terhadap Rencana</h2></div>
+    <div class="grid g2">
+      <div class="grid">
+        <div class="card"><div class="card-h"><b>Bangunan per sub-zona</b></div><div class="card-b"><div class="chart-box sm"><canvas id="c-bgn"></canvas></div></div></div>
+        <div class="card"><div class="card-h"><b>Distribusi tinggi bangunan</b></div><div class="card-b"><div class="chart-box sm"><canvas id="c-h"></canvas></div></div></div>
+      </div>
+      <div class="card"><div class="card-h"><b>Indikasi ketidaksesuaian</b></div><div class="card-b" id="mis"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><b>KDB eksisting rata-rata vs KDB maksimum per sub-zona terbangun</b></div><div class="card-b"><div class="chart-box sm"><canvas id="c-kdb"></canvas></div></div></div>
+
+    <div class="section-title"><span class="bar"></span><h2>3. Overlay RDTR × RTRW Kabupaten Wonogiri</h2></div>
+    <div class="card"><div class="card-b">
+      <p class="small muted" style="margin-top:0">Tumpang susun rencana pola ruang RDTR dengan pola ruang RTRW Kab. Wonogiri (Perda No. 2 Tahun 2020) untuk menelaah konsistensi penjabaran. Klasifikasi: <span class="flag ok">Sesuai</span> <span class="flag warn">Perlu verifikasi</span> <span class="flag bad">Tidak konsisten</span>.</p>
+      <div class="grid g2"><div class="chart-box sm"><canvas id="c-ov"></canvas></div><div id="ov-sum" class="small"></div></div>
+      <div style="overflow:auto;max-height:420px;margin-top:12px"><table class="t" id="t-ov"></table></div>
+    </div></div>
+
+    <div class="section-title"><span class="bar"></span><h2>4. Skenario Perencanaan</h2></div>
+    <div class="card"><div class="card-b">
+      <p class="small" style="margin-top:0">Skenario menghitung <b>daya tampung</b> dan <b>kebutuhan prasarana–sarana</b> bila ruang dikembangkan sesuai intensitas RDTR pada tingkat pemanfaatan tertentu. Pilih skenario lalu sesuaikan asumsi.</p>
+      <div class="scen-cards" id="scen"></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div>
+          <details class="box" open><summary>Asumsi skenario</summary>
+            <div class="slider-row" style="margin-top:8px"><label class="small">Tingkat pemanfaatan intensitas (skenario Kustom)</label><output id="o-u"></output></div><input type="range" class="range" id="a-u" min="10" max="100" value="75">
+            <div class="slider-row"><label class="small">Kepadatan R-2 (jiwa/ha)</label><output id="o-r2"></output></div><input type="range" class="range" id="a-r2" min="150" max="450" value="300" step="10">
+            <div class="slider-row"><label class="small">Kepadatan R-3 (jiwa/ha)</label><output id="o-r3"></output></div><input type="range" class="range" id="a-r3" min="100" max="250" value="175" step="5">
+            <div class="slider-row"><label class="small">Kepadatan R-4 (jiwa/ha)</label><output id="o-r4"></output></div><input type="range" class="range" id="a-r4" min="30" max="150" value="100" step="5">
+            <div class="slider-row"><label class="small">Hunian di zona K – campuran (jiwa/ha)</label><output id="o-k"></output></div><input type="range" class="range" id="a-k" min="0" max="150" value="60" step="5">
+            <div class="slider-row"><label class="small">Lahan efektif hunian (netto, % luas zona)</label><output id="o-net"></output></div><input type="range" class="range" id="a-net" min="40" max="100" value="70" step="5">
+            <div class="slider-row"><label class="small">Penghuni per bangunan hunian eksisting (jiwa)</label><output id="o-pb"></output></div><input type="range" class="range" id="a-pb" min="1" max="6" value="3" step="0.1">
+            <label class="f">Penduduk eksisting dari BPS (opsional, menggantikan estimasi)</label><input type="number" id="a-bps" placeholder="mis. 65000">
+            <div class="sim-grid" style="margin-top:6px">
+              <div><label class="f">Air bersih (L/jiwa/hari)</label><input type="number" id="a-air" value="120"></div>
+              <div><label class="f">Sampah (L/jiwa/hari)</label><input type="number" id="a-smp" value="2.5" step="0.1"></div>
+              <div><label class="f">Listrik (VA/KK)</label><input type="number" id="a-va" value="1300"></div>
+              <div><label class="f">Jiwa per KK</label><input type="number" id="a-kk" value="3.5" step="0.1"></div>
+            </div>
+          </details>
+          <details class="box"><summary>Metode & rujukan</summary><div class="small" style="margin-top:6px">
+            <ul class="clean">
+              <li><b>Eksisting</b>: (bangunan hunian bertapak ≥ 30 m² di R-* + 50% di K-*) × penghuni per bangunan, atau data BPS bila diisi. Luas lantai = Σ tapak × jumlah lantai (tinggi ÷ 4 m).</li>
+              <li><b>Moderat / Optimal / Kustom</b>: penduduk = Σ luas sub-zona hunian × lahan efektif × kepadatan netto × tingkat pemanfaatan; luas lantai = maks(eksisting, Σ luas zona × KLB maks × tingkat pemanfaatan).</li>
+              <li>Klasifikasi kepadatan mengacu SNI 03-1733-2004 (rendah &lt;150, sedang 151–200, tinggi 201–400 jiwa/ha).</li>
+              <li>Air bersih domestik + 20% non-domestik + 20% kehilangan; air limbah 80% air domestik; listrik + 30% non-domestik.</li>
+              <li>Sarana: SNI 03-1733-2004 – TK 1/1.250 jiwa, SD 1/1.600, SMP 1/4.800, SMA 1/4.800, Posyandu 1/1.250, Balai pengobatan 1/2.500, Puskesmas pembantu 1/30.000, Puskesmas 1/120.000, Taman RT 250 m²/250 jiwa, Taman RW 1.250 m²/2.500 jiwa.</li>
+            </ul></div></details>
+        </div>
+        <div><div style="overflow:auto"><table class="t" id="t-scen"></table></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div><div class="chart-box"><canvas id="c-scen"></canvas></div></div>
+        <div>
+          <div class="row" style="margin-bottom:8px"><label class="small" style="flex:0 0 auto"><b>Peta per blok:</b></label>
+            <select id="mm-var"><option value="sisa">Sisa potensi luas lantai (ha)</option><option value="klbr">Rasio KLB eksisting / KLB maks</option><option value="pend">Penduduk skenario terpilih (jiwa)</option><option value="dens">Kepadatan bruto skenario (jiwa/ha)</option></select></div>
+          <div id="mini-map"></div><div id="mm-leg" class="small" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div style="overflow:auto;max-height:420px;margin-top:14px"><table class="t" id="t-blok"></table></div>
+    </div></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/analisis.js"></script>
+</body>
+</html>

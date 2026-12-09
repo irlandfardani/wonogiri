@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Peta 2D – WebGIS RDTR Wonogiri</title>
+<meta name="theme-color" content="#0f5a86">
+<link rel="icon" href="assets/img/logo-gdrc-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="map-page">
+  <div id="map"></div>
+
+  <aside class="panel left" id="lp">
+    <div class="panel-h"><h3>Layer & Legenda</h3><button class="x" data-close="lp" aria-label="Tutup">✕</button></div>
+    <div class="tabs"><button class="active" data-lt="lyr">Layer</button><button data-lt="leg">Legenda</button><button data-lt="info">Tentang</button></div>
+    <div class="panel-b" id="lp-body">
+      <div data-lp="lyr">
+        <div class="searchbox" style="margin-top:6px">
+          <input type="search" id="q" placeholder="Cari desa, blok, sub-zona (R-3), atau koordinat -7.83,111.13" autocomplete="off">
+          <div class="res hidden" id="q-res"></div>
+        </div>
+        <label class="f">Peta dasar</label>
+        <div class="seg" id="basemap"><button data-b="light" class="active">Peta</button><button data-b="sat">Satelit</button><button data-b="osm">OSM</button><button data-b="none">Polos</button></div>
+
+        <div class="layer-group">
+          <div class="lg-h">Rencana Pola Ruang</div>
+          <label class="lyr"><input type="checkbox" id="l-pola" checked> <span class="sw" style="background:linear-gradient(90deg,#fff005,#ff8282,#c8f546)"></span> Pola ruang RDTR</label>
+          <div style="padding:0 8px"><input type="range" class="range" id="o-pola" min="0" max="100" value="80"></div>
+          <label class="f" style="padding:0 8px">Tema poligon</label>
+          <div class="seg" id="tema" style="margin:0 8px"><button data-t="pola" class="active">Pola ruang</button><button data-t="kdb">KDB eksisting</button><button data-t="jalan">Kelas jalan</button></div>
+          <label class="lyr"><input type="checkbox" id="l-label" checked> Label kode sub-zona</label>
+          <label class="lyr"><input type="checkbox" id="l-swp" checked> <span class="ln" style="background:#0a2540"></span> Batas SWP</label>
+          <label class="lyr"><input type="checkbox" id="l-blok"> <span class="ln" style="background:#1e7fd0"></span> Batas blok</label>
+        </div>
+
+        <div class="layer-group">
+          <div class="lg-h">Rencana Struktur Ruang</div>
+          <div id="str-list"></div>
+        </div>
+
+        <div class="layer-group">
+          <div class="lg-h">Bangunan (persil bangunan)</div>
+          <label class="lyr"><input type="checkbox" id="l-bgn" checked> <span class="sw" style="background:#efe3c8"></span> Bangunan <span class="tiny muted">(zoom ≥ 14)</span></label>
+          <div class="seg" id="bgn-mode" style="margin:4px 8px"><button data-m="netral" class="active">Netral</button><button data-m="zona">Sub-zona</button><button data-m="tinggi">Tinggi</button><button data-m="tb">Sesuai TB</button></div>
+          <label class="lyr"><input type="checkbox" id="l-ext"> Tampilkan 2.5D (extrusion)</label>
+          <div id="bgn-leg" class="small" style="padding:0 8px"></div>
+        </div>
+
+        <div class="layer-group">
+          <div class="lg-h">Overlay</div>
+          <label class="lyr"><input type="checkbox" id="l-rtrw"> <span class="sw" style="background:linear-gradient(90deg,#f59b1e,#c8f546,#325f28)"></span> Pola ruang RTRW Kab. Wonogiri</label>
+          <div style="padding:0 8px"><input type="range" class="range" id="o-rtrw" min="0" max="100" value="55"></div>
+          <label class="lyr"><input type="checkbox" id="l-wp" checked> <span class="ln" style="background:#178a57"></span> Batas WP</label>
+        </div>
+      </div>
+      <div data-lp="leg" class="hidden"><div id="legend"></div></div>
+      <div data-lp="info" class="hidden small">
+        <p><b>Cara pakai</b></p>
+        <ul class="clean">
+          <li>Klik poligon pola ruang atau bangunan untuk melihat informasi zonasi, intensitas, tata bangunan, kegiatan ITBX, sarpras, dan ketentuan khusus.</li>
+          <li>Tab <b>Simulasi</b> pada panel informasi menguji usulan bangunan terhadap KDB, KLB, KDH, dan tinggi maksimum. Tombol <b>✎ Gambar</b> untuk menggambar batas kaveling di peta.</li>
+          <li>Klik legenda sub-zona untuk menyembunyikan/menampilkan sub-zona tertentu.</li>
+        </ul>
+        <p class="tiny muted">Simbologi pola dan struktur ruang mengacu Permen ATR/BPN No. 14 Tahun 2021 (Tabel VII.16–VII.17). Peta dasar © OpenStreetMap contributors, © CARTO, Esri World Imagery.</p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="panel right collapsed" id="rp">
+    <div class="panel-h"><h3>Informasi</h3><button class="x" data-close="rp" aria-label="Tutup">✕</button></div>
+    <div id="info" style="display:flex;flex-direction:column;min-height:0;flex:1"></div>
+  </aside>
+
+  <button class="fab layers" id="fab-lp">☰ Layer</button>
+  <div class="map-tools">
+    <button class="btn icon" id="t-home" title="Ke seluruh WP">⌂</button>
+    <button class="btn icon" id="t-loc" title="Lokasi saya">◎</button>
+    <button class="btn icon" id="t-png" title="Simpan gambar peta">⤓</button>
+  </div>
+  <div class="coord" id="coord">–</div>
+  <div class="loading hidden" id="loading"><span class="spin"></span><span id="loading-t">Memuat data…</span></div>
+  <div class="loading hidden" id="drawbar" style="top:60px"><span>Klik titik-titik batas kaveling · </span><button class="btn sm green" id="draw-done">Selesai</button><button class="btn sm" id="draw-cancel">Batal</button></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/map2d.js"></script>
+</body>
+</html>

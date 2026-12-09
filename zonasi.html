@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peraturan Zonasi – WebGIS RDTR Wonogiri</title>
+<meta name="theme-color" content="#0f5a86">
+<link rel="icon" href="assets/img/logo-gdrc-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="container" style="padding-top:18px">
+    <div class="section-title" style="margin-top:6px"><span class="bar"></span><div><h2 id="ttl">Peraturan Zonasi</h2><div class="small muted" id="sub"></div></div></div>
+    <div class="card">
+      <div class="tabs" id="ztabs" style="padding-top:4px">
+        <button class="active" data-z="itbx">Matriks ITBX</button><button data-z="ringkas">Ringkasan per Sub-zona</button><button data-z="int">Intensitas</button><button data-z="tb">Tata Bangunan</button><button data-z="sar">Sarpras Minimal</button><button data-z="ket">Ketentuan Khusus</button><button data-z="kode">Kode T / B</button>
+      </div>
+      <div class="card-b" id="zbody"></div>
+    </div>
+    <p class="small muted" id="src" style="margin-top:10px"></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/zonasi.js"></script>
+</body>
+</html>

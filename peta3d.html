@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Peta 3D – WebGIS RDTR Wonogiri</title>
+<meta name="theme-color" content="#0f5a86">
+<link rel="icon" href="assets/img/logo-gdrc-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/';</script>
+</head>
+<body>
+<main class="map-page">
+  <div id="cesium"></div>
+
+  <aside class="panel left" id="lp">
+    <div class="panel-h"><h3>Peta 3D · Layer</h3><button class="x" data-close="lp" aria-label="Tutup">✕</button></div>
+    <div class="tabs"><button class="active" data-lt="lyr">Layer</button><button data-lt="leg">Legenda</button><button data-lt="info">Tentang</button></div>
+    <div class="panel-b">
+      <div data-lp="lyr">
+        <label class="f">Peta dasar</label>
+        <div class="seg" id="basemap"><button data-b="light" class="active">Peta</button><button data-b="sat">Satelit</button><button data-b="osm">OSM</button></div>
+        <div class="layer-group">
+          <div class="lg-h">Persil Bangunan 3D</div>
+          <label class="lyr"><input type="checkbox" id="l-bgn" checked> Bangunan (extrusion)</label>
+          <label class="f" style="padding:0 8px">Warna bangunan</label>
+          <div class="seg" id="bgn-color" style="margin:0 8px"><button data-m="zona" class="active">Sub-zona</button><button data-m="netral">Netral</button><button data-m="tinggi">Tinggi</button><button data-m="tb">Sesuai TB</button></div>
+          <label class="f" style="padding:0 8px">Skenario ketinggian</label>
+          <div class="seg" id="bgn-h" style="margin:0 8px"><button data-h="eks" class="active">Eksisting</button><button data-h="max">Terbangun maks. (TB RDTR)</button></div>
+          <div id="bgn-leg" class="small" style="padding:6px 8px"></div>
+          <div class="row" style="padding:0 8px"><button class="btn sm" id="load-all">Muat semua bangunan WP</button></div>
+          <div class="tiny muted" style="padding:4px 8px" id="bgn-stat"></div>
+        </div>
+        <div class="layer-group">
+          <div class="lg-h">Rencana Pola Ruang</div>
+          <label class="lyr"><input type="checkbox" id="l-pola" checked> Pola ruang RDTR (tapak)</label>
+          <div style="padding:0 8px"><input type="range" class="range" id="o-pola" min="10" max="100" value="70"></div>
+          <label class="lyr"><input type="checkbox" id="l-batas" checked> Batas WP & SWP</label>
+        </div>
+        <div class="layer-group">
+          <div class="lg-h">Rencana Struktur Ruang</div>
+          <div id="str-list"></div>
+        </div>
+      </div>
+      <div data-lp="leg" class="hidden"><div id="legend"></div></div>
+      <div data-lp="info" class="hidden small">
+        <ul class="clean">
+          <li>Bangunan di-extrude menurut tinggi (Google Open Buildings 2.5D) dan diwarnai menurut sub-zona pola ruang tempatnya berdiri.</li>
+          <li>Klik bangunan atau tapak zona untuk melihat zonasi, intensitas, tata bangunan, ITBX, sarpras, dan ketentuan khusus.</li>
+          <li>Tab <b>Simulasi</b> → <b>Tampilkan massa 3D</b> menampilkan massa usulan (hijau = memenuhi, merah = belum) dan amplop tinggi maksimum (biru transparan).</li>
+          <li>Skenario <b>Terbangun maks.</b> menaikkan setiap bangunan ke tinggi maksimum (TB) sesuai sub-zona & kelas jalan – ilustrasi potensi, bukan rencana pembangunan.</li>
+          <li>Bangunan dimuat per blok sesuai area pandang untuk menjaga kinerja di ponsel.</li>
+        </ul>
+        <p class="tiny muted">CesiumJS · peta dasar © OpenStreetMap contributors, © CARTO, Esri World Imagery.</p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="panel right collapsed" id="rp">
+    <div class="panel-h"><h3>Informasi</h3><button class="x" data-close="rp" aria-label="Tutup">✕</button></div>
+    <div id="info" style="display:flex;flex-direction:column;min-height:0;flex:1"></div>
+  </aside>
+
+  <button class="fab layers" id="fab-lp">☰ Layer</button>
+  <div class="map-tools">
+    <button class="btn sm" id="v-top">Atas</button>
+    <button class="btn sm" id="v-tilt">Miring</button>
+    <button class="btn sm" id="v-home">WP</button>
+    <button class="btn sm hidden" id="v-clear">Hapus massa</button>
+  </div>
+  <div class="loading hidden" id="loading"><span class="spin"></span><span id="loading-t">Memuat…</span></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/map3d.js"></script>
+</body>
+</html>
