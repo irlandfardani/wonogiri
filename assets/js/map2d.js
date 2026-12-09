@@ -31,7 +31,7 @@ map = new maplibregl.Map({
     version: 8, glyphs: 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
     sources: Object.fromEntries(Object.entries(BASEMAPS).map(([k, v]) => [k, { type: 'raster', tiles: v.tiles, tileSize: 256, attribution: v.attr, maxzoom: 19 }])),
     layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#eef3f7' } },
-      ...Object.keys(BASEMAPS).map(k => ({ id: 'bm-' + k, type: 'raster', source: k, layout: { visibility: k === 'light' ? 'visible' : 'none' } }))],
+      ...Object.keys(BASEMAPS).map(k => ({ id: 'bm-' + k, type: 'raster', source: k, layout: { visibility: k === 'sat' ? 'visible' : 'none' } }))],
   },
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
