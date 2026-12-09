@@ -25,7 +25,7 @@ const IMG = {
   osm: () => new C.UrlTemplateImageryProvider({ url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maximumLevel: 19, credit: '© OpenStreetMap contributors' }),
 };
 const viewer = new C.Viewer('cesium', {
-  baseLayer: new C.ImageryLayer(IMG.light()), terrainProvider: new C.EllipsoidTerrainProvider(),
+  baseLayer: new C.ImageryLayer(IMG.sat()), terrainProvider: new C.EllipsoidTerrainProvider(),
   baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false, animation: false, timeline: false,
   fullscreenButton: false, infoBox: false, selectionIndicator: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
   msaaSamples: isMobile() ? 1 : 4,
